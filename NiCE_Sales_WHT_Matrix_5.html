@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Sales &amp; WHT Matrix — NiCE Corporate Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #3694fc;
+  --charcoal: #21212b;
+  --warm-white: #f2f0eb;
+  --white: #ffffff;
+  --blue-tint: #a7d0fe;
+  --mid-grey: #e8e6e1;
+  --border: #d4d2cc;
+  --muted: #6b6b78;
+  --warn-bg: #fff8ec;
+  --warn-border: #f5a623;
+  --warn-text: #7a4e00;
+  --alt-row: #fafaf8;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Be Vietnam Pro', Arial, sans-serif;
+  font-size: 14px;
+  color: var(--charcoal);
+  background: var(--warm-white);
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.site-header {
+  background: var(--charcoal);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.logo-wordmark {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+.logo-wordmark .dot { color: var(--blue); }
+.logo-divider {
+  display: inline-block;
+  width: 1px;
+  height: 20px;
+  background: rgba(255,255,255,0.2);
+  margin: 0 10px;
+  vertical-align: middle;
+}
+.logo-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  font-weight: 300;
+  vertical-align: middle;
+}
+.header-badge {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Hero ── */
+.hero {
+  background: linear-gradient(135deg, var(--charcoal) 0%, #2a2a3a 40%, #1a2540 100%);
+  padding: 40px 40px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(54,148,252,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.hero-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.hero-title span { color: var(--blue); }
+.hero-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  font-weight: 300;
+  max-width: 560px;
+  line-height: 1.6;
+}
+
+/* ── Main layout ── */
+.main { max-width: 960px; margin: 0 auto; padding: 32px 24px 60px; }
+
+/* ── Region tabs ── */
+.region-tabs { display: flex; gap: 6px; margin-bottom: 28px; }
+.region-tab {
+  padding: 9px 22px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.region-tab:hover { border-color: var(--blue); color: var(--blue); }
+.region-tab.active { background: var(--blue); border-color: var(--blue); color: var(--white); }
+
+/* ── Filter card ── */
+.filter-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.filter-card-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.filter-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--charcoal);
+  margin-bottom: 6px;
+}
+.filter-field select {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--charcoal);
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236b6b78'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.filter-field select:focus { outline: none; border-color: var(--blue); }
+.filter-field select:hover { border-color: #aaa; }
+
+/* ── Result area ── */
+.result-area { min-height: 130px; }
+.result-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 110px;
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--white);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  gap: 8px;
+}
+.result-placeholder::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+/* ── Result card ── */
+.result-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--blue);
+  border-radius: 10px;
+  overflow: hidden;
+  animation: fadeUp 0.2s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.result-main {
+  padding: 20px 24px 18px;
+  border-bottom: 1px solid var(--mid-grey);
+}
+.result-entity-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+.result-entity-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--charcoal);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.result-entity-code {
+  display: inline-block;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  background: var(--warm-white);
+  color: var(--charcoal);
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  letter-spacing: 0.05em;
+}
+.result-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.result-meta-item {
+  padding: 14px 20px;
+  border-right: 1px solid var(--mid-grey);
+}
+.result-meta-item:last-child { border-right: none; }
+.meta-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.meta-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--charcoal);
+}
+.result-note {
+  padding: 10px 20px;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--warm-white);
+  border-top: 1px solid var(--mid-grey);
+  line-height: 1.5;
+}
+.result-note strong { color: var(--charcoal); font-weight: 500; }
+
+/* ── Tax warning ── */
+.tax-warning {
+  background: var(--warn-bg);
+  border: 1.5px solid var(--warn-border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  animation: fadeUp 0.2s ease;
+}
+.warn-icon {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--warn-border);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.warn-body { flex: 1; }
+.warn-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--warn-text);
+  margin-bottom: 4px;
+}
+.warn-desc {
+  font-size: 13px;
+  color: var(--warn-text);
+  font-weight: 300;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+.warn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 20px;
+  background: var(--warn-border);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.15s, transform 0.1s;
+  border: none;
+  cursor: pointer;
+}
+.warn-btn:hover { background: #e09010; }
+.warn-btn:active { transform: scale(0.98); }
+
+/* ── Info box ── */
+.info-box {
+  margin-top: 24px;
+  padding: 16px 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue-tint);
+  border-radius: 0 8px 8px 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.info-box strong { color: var(--charcoal); font-weight: 500; }
+
+/* ── Footer ── */
+.site-footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: var(--white);
+  margin-top: 40px;
+}
+
+@media (max-width: 640px) {
+  .site-header { padding: 0 16px; }
+  .hero { padding: 28px 16px; }
+  .main { padding: 20px 16px 40px; }
+  .result-meta { grid-template-columns: 1fr 1fr; }
+  .result-meta-item:nth-child(2) { border-right: none; }
+  .result-meta-item:nth-child(3) { border-top: 1px solid var(--mid-grey); grid-column: span 2; }
+  .region-tab { padding: 8px 14px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <span class="logo-wordmark">N<span class="dot">i</span>CE</span>
+    <span class="logo-divider"></span>
+    <span class="logo-sub">Corporate Services</span>
+  </div>
+  <span class="header-badge">Internal use only</span>
+</header>
+
+<div class="hero">
+  <div class="hero-label">Sales &amp; Withholding Tax Reference</div>
+  <h1 class="hero-title">Legal entity &amp; <span>currency</span> lookup</h1>
+  <p class="hero-desc">Select your deal parameters to instantly identify the correct NiCE contracting entity, country of origin, and transaction currency. Covers Americas, EMEA, and APAC. Last updated March 2026.</p>
+</div>
+
+<main class="main">
+
+  <div class="region-tabs" id="regionTabs" role="tablist">
+    <button class="region-tab active" data-region="americas" role="tab" aria-selected="true">Americas</button>
+    <button class="region-tab" data-region="emea" role="tab" aria-selected="false">EMEA</button>
+    <button class="region-tab" data-region="apac" role="tab" aria-selected="false">APAC</button>
+  </div>
+
+  <div class="filter-card">
+    <div class="filter-card-title">Deal parameters</div>
+    <div class="filters-grid" id="filtersGrid"></div>
+  </div>
+
+  <div class="result-area" id="resultArea">
+    <div class="result-placeholder">Complete all fields above to view the contracting entity</div>
+  </div>
+
+  <div class="info-box">
+    <strong>Bundle and AWS Marketplace transactions</strong> — all bundle transactions and AWS Marketplace deals (for all LOBs) must be reviewed by the Tax Team before proceeding. AWS Marketplace deals typically contract through inContact, Inc. [IUS 620] or Actimize Inc [AUS 612].<br><br>
+    <strong>Currency note:</strong> where a parent BU is set up as AUD, all child accounts must transact in AUD only — no mixed currencies for parent and child BU.
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  For internal use only &mdash; not to be distributed or shared externally &nbsp;&bull;&nbsp; NiCE Corporate Services &nbsp;&bull;&nbsp; Sales &amp; WHT Matrix v March 2026
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var TAX_FORM = 'https://forms.office.com/r/u2S1BrBPmF';
+
+  var REGIONS = {
+    americas: {
+      products: [
+        'Telecom',
+        'CEA & WEM / Analytics / Enlighten / WFM',
+        'Public Safety (Inform & Evidencentral)',
+        'CXone Suite / Atlas / Digital / Uptivity',
+        'Digital ContactEngine / CLS / TF Recording / Comm Surveillance',
+        'AML / Fraud / Compliance / ERCM (Actimize)',
+        'VoApps',
+        'LiveVox',
+        'PlayVox (Arcaris)',
+        'Cognigy',
+        'Bundle or AWS Marketplace transaction'
+      ],
+      countries: [
+        'United States',
+        'Canada',
+        'Mexico',
+        'Brazil',
+        'Argentina / Chile / Colombia / Panama / Peru',
+        'Bahamas / Cayman / Puerto Rico',
+        'Other Americas territories'
+      ],
+      customerTypes: ['New customer', 'Renewal']
+    },
+    emea: {
+      products: [
+        'Telecom',
+        'CEA & WEM / Analytics / Enlighten / WFM',
+        'Public Safety',
+        'CXone Suite / Digital / Uptivity',
+        'ContactEngine / CLS / TF Recording / Comm Surveillance',
+        'AML / Fraud / Compliance / ERCM (Actimize)',
+        'Cognigy',
+        'All other products'
+      ],
+      countries: [
+        'UK',
+        'Germany',
+        'Netherlands',
+        'South Africa',
+        'Switzerland',
+        'Israel',
+        'Rest of European Union',
+        'Middle East',
+        'Other EMEA territories'
+      ],
+      customerTypes: ['New customer', 'Renewal', 'All']
+    },
+    apac: {
+      products: [
+        'All products',
+        'CEA & WEM / Analytics / CXone Suite / ContactEngine / Public Safety',
+        'AML / Fraud / Compliance / ERCM (Actimize)',
+        'Bundle or AWS Marketplace transaction'
+      ],
+      countries: [
+        'Japan',
+        'India',
+        'Australia',
+        'New Zealand',
+        'China / HK / Indonesia / Korea / Malaysia / Philippines / Taiwan / Thailand / UAE / Vietnam',
+        'Other APAC territories'
+      ],
+      customerTypes: ['New customer', 'Renewal', 'All'],
+      salesLocations: [
+        'Japan-based',
+        'India-based',
+        'APAC-based (not India or Japan)',
+        'Australia-based'
+      ]
+    }
+  };
+
+  // ── Lookup functions ──────────────────────────────
+
+  function stdAmericas(country) {
+    var m = {
+      'United States': { entity: 'NICE Systems, Inc.', code: 'NUS 200', origin: 'United States', currency: 'USD' },
+      'Canada':        { entity: 'NICE Systems Canada Ltd.', code: 'NCN 250', origin: 'Canada', currency: 'CAN / USD' },
+      'Mexico':        { entity: 'NICE Technologies Mexico SRL', code: 'NMX 245', origin: 'Mexico', currency: 'MXN / USD' },
+      'Brazil':        { entity: 'NICE Systems Technologies Brasil LTDA', code: 'NBR 240', origin: 'Brazil', currency: 'BRL / USD' }
+    };
+    return m[country] || null;
+  }
+
+  function ccy(country) {
+    var m = {
+      'United States': 'USD', 'Canada': 'CAN / USD', 'Mexico': 'MXN / USD',
+      'Brazil': 'BRL / USD', 'Argentina / Chile / Colombia / Panama / Peru': 'USD',
+      'Bahamas / Cayman / Puerto Rico': 'USD', 'Other Americas territories': 'USD'
+    };
+    return m[country] || 'USD';
+  }
+
+  function lookupAmericas(product, country, ctype) {
+    if (product === 'Bundle or AWS Marketplace transaction') return { tax: true };
+    if (country === 'Other Americas territories') return { tax: true };
+    if (product === 'VoApps') return { entity: 'VOAPPS, INC.', code: 'VOA 217', origin: 'United States', currency: ccy(country) };
+    if (product === 'LiveVox') {
+      if (country === 'Other Americas territories') return { tax: true };
+      return { entity: 'LiveVox Inc.', code: 'LVX 631', origin: 'United States', currency: ccy(country) };
+    }
+    if (product === 'PlayVox (Arcaris)') {
+      if (country === 'Other Americas territories') return { tax: true };
+      return { entity: 'Arcaris Inc.', code: 'PUS 225', origin: 'United States', currency: ccy(country) };
+    }
+    if (product === 'Cognigy') {
+      if (country === 'Other Americas territories') return { tax: true };
+      return { entity: 'Cognigy Inc.', code: 'CUS 299', origin: 'United States', currency: ccy(country) };
+    }
+    if (product === 'Telecom') {
+      if (country === 'Brazil' || country === 'Argentina / Chile / Colombia / Panama / Peru') return { tax: true };
+      return { entity: 'inContact, Inc.', code: 'IUS 620', origin: 'United States', currency: 'USD' };
+    }
+    if (product === 'AML / Fraud / Compliance / ERCM (Actimize)') {
+      if (country === 'Argentina / Chile / Colombia / Panama / Peru' || country === 'Bahamas / Cayman / Puerto Rico') return { tax: true };
+      if (country === 'United States') return { entity: 'Actimize Inc.', code: 'AUS 612', origin: 'United States', currency: 'USD' };
+      return stdAmericas(country) || { tax: true };
+    }
+    if (product === 'Public Safety (Inform & Evidencentral)') {
+      if (country === 'Argentina / Chile / Colombia / Panama / Peru') return { entity: 'NICE Technologies Mexico SRL', code: 'NMX 245', origin: 'Mexico', currency: 'MXN / USD' };
+      if (country === 'Bahamas / Cayman / Puerto Rico') return { entity: 'NICE Systems, Inc.', code: 'NUS 200', origin: 'United States', currency: 'USD' };
+      return stdAmericas(country) || { tax: true };
+    }
+    if (product === 'CXone Suite / Atlas / Digital / Uptivity') {
+      if (country === 'Argentina / Chile / Colombia / Panama / Peru' || country === 'Bahamas / Cayman / Puerto Rico') return { tax: true };
+      if (country === 'United States' && ctype === 'Renewal') return { entity: 'inContact, Inc. / NICE Systems, Inc.', code: 'IUS 620 / NUS 200', origin: 'United States', currency: 'USD' };
+      if (country === 'United States') return { entity: 'NICE Systems, Inc.', code: 'NUS 200', origin: 'United States', currency: 'USD' };
+      return stdAmericas(country) || { tax: true };
+    }
+    if (product === 'Digital ContactEngine / CLS / TF Recording / Comm Surveillance') {
+      if (country === 'Argentina / Chile / Colombia / Panama / Peru' || country === 'Bahamas / Cayman / Puerto Rico') return { tax: true };
+      if (country === 'United States' && ctype === 'Renewal') return { entity: 'NICE Systems, Inc. / inContact, Inc.', code: 'NUS 200 / IUS 620', origin: 'United States', currency: 'USD', note: 'Renewal may use either entity — confirm with Tax Team which applies.' };
+      return stdAmericas(country) || { tax: true };
+    }
+    if (country === 'Argentina / Chile / Colombia / Panama / Peru' || country === 'Bahamas / Cayman / Puerto Rico') return { tax: true };
+    return stdAmericas(country) || { tax: true };
+  }
+
+  function lookupEMEA(product, country, ctype) {
+    if (country === 'Middle East') return { tax: true };
+    if (country === 'UK') {
+      if (product === 'AML / Fraud / Compliance / ERCM (Actimize)') return { entity: 'Actimize UK Limited', code: 'AUK 613', origin: 'UK', currency: 'GBP / EUR / USD' };
+      if (product === 'Cognigy') return { entity: 'Cognigy Ltd', code: '398', origin: 'UK', currency: 'GBP / EUR / USD' };
+      return { entity: 'NICE Systems UK Limited', code: 'NUK 320', origin: 'UK', currency: 'GBP / EUR / USD' };
+    }
+    if (country === 'Germany') {
+      if (product === 'Cognigy') return { entity: 'Cognigy GmbH', code: '399', origin: 'Germany', currency: 'EUR' };
+      return { entity: 'NICE Systems GmbH', code: 'NGE 330', origin: 'Germany', currency: 'EUR' };
+    }
+    if (country === 'Netherlands') return { entity: 'NICE Netherlands B.V.', code: 'NBV 316', origin: 'Netherlands', currency: 'USD / EUR' };
+    if (country === 'South Africa') return { entity: 'NICE Systems South Africa Proprietary Limited', code: '', origin: 'South Africa', currency: 'USD' };
+    if (country === 'Switzerland') {
+      if (ctype === 'New customer' || ctype === 'All') return { entity: 'NICE Systems UK Limited', code: 'NUK 320', origin: 'UK', currency: 'GBP / EUR / USD', note: 'New customers transact via the UK entity. Renewals use NICE Switzerland AG [NSW 351].' };
+      return { entity: 'NICE Switzerland AG', code: 'NSW 351', origin: 'Switzerland', currency: 'GBP / EUR / USD' };
+    }
+    if (country === 'Israel') {
+      if (product === 'AML / Fraud / Compliance / ERCM (Actimize)') return { entity: 'Actimize UK Limited', code: 'AUK 613', origin: 'UK', currency: 'GBP / EUR / USD' };
+      return { entity: 'NICE Ltd.', code: 'NIL 100', origin: 'Israel', currency: 'USD' };
+    }
+    if (country === 'Rest of European Union') {
+      if (product === 'Telecom') return { entity: 'inContact, Inc. / NICE Systems UK Limited', code: 'IUS 620 / NUK 320', origin: 'United States / UK', currency: 'GBP / EUR / USD' };
+      if (product === 'AML / Fraud / Compliance / ERCM (Actimize)') return { entity: 'Actimize UK Limited', code: 'AUK 613', origin: 'UK', currency: 'GBP / EUR / USD' };
+      return { entity: 'NICE Systems UK Limited', code: 'NUK 320', origin: 'UK', currency: 'GBP / EUR / USD' };
+    }
+    if (country === 'Other EMEA territories') {
+      if (product === 'AML / Fraud / Compliance / ERCM (Actimize)') return { entity: 'Actimize UK Limited', code: 'AUK 613', origin: 'UK', currency: 'GBP / EUR / USD' };
+      return { tax: true };
+    }
+    return { tax: true };
+  }
+
+  function lookupAPAC(product, country, ctype, salesLoc) {
+    if (product === 'Bundle or AWS Marketplace transaction') return { tax: true };
+    if (country === 'Other APAC territories') return { tax: true };
+    if (country === 'Japan') return { entity: 'NICE Japan Ltd.', code: 'NJP 530', origin: 'Japan', currency: 'USD / JPY' };
+    if (country === 'Australia') return { entity: 'NICE Systems Australia Pty Limited', code: 'NAU 590', origin: 'Australia', currency: 'AUD / USD', note: 'If the parent BU is set up as AUD, all child accounts must transact in AUD only — no mixed currencies for parent and child BU.' };
+    if (country === 'New Zealand') return { entity: 'NICE Systems Australia Pty Limited', code: 'NAU 590', origin: 'Australia', currency: 'AUD / NZD / USD' };
+    if (country === 'China / HK / Indonesia / Korea / Malaysia / Philippines / Taiwan / Thailand / UAE / Vietnam') return { entity: 'NICE Systems (Singapore) Pte. Ltd.', code: 'NSG 540', origin: 'Singapore', currency: 'USD / SGD' };
+    if (country === 'India') {
+      if (ctype === 'New customer') return { entity: 'NICE Ltd.', code: 'NIL 100', origin: 'Israel', currency: 'USD' };
+      if (ctype === 'Renewal') return { entity: 'NICE Systems (Singapore) Pte. Ltd. / NICE Ltd.', code: 'NSG 540 / NIL 100', origin: 'Singapore / Israel', currency: 'USD / SGD', note: 'Entity depends on sales person location — consult Tax Team if unsure which applies.' };
+      return { tax: true };
+    }
+    return { tax: true };
+  }
+
+  // ── State ─────────────────────────────────────────
+
+  var currentRegion = 'americas';
+
+  // ── Helpers ───────────────────────────────────────
+
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? el.value : '';
+  }
+  function setResult(html) {
+    document.getElementById('resultArea').innerHTML = html;
+  }
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // ── Render filters ────────────────────────────────
+
+  function renderFilters() {
+    var d = REGIONS[currentRegion];
+    var html = '';
+
+    html += '<div class="filter-field"><label for="f-product">Product / line of business</label><select id="f-product"><option value="">Select product...</option>';
+    d.products.forEach(function (p) { html += '<option value="' + esc(p) + '">' + esc(p) + '</option>'; });
+    html += '</select></div>';
+
+    if (currentRegion === 'apac') {
+      html += '<div class="filter-field"><label for="f-country">End user install location (ship-to)</label><select id="f-country"><option value="">Select country...</option>';
+      d.countries.forEach(function (c) { html += '<option value="' + esc(c) + '">' + esc(c) + '</option>'; });
+      html += '</select></div>';
+      html += '<div class="filter-field"><label for="f-sales">Sales person location</label><select id="f-sales"><option value="">Select location...</option>';
+      d.salesLocations.forEach(function (s) { html += '<option value="' + esc(s) + '">' + esc(s) + '</option>'; });
+      html += '</select></div>';
+    } else {
+      html += '<div class="filter-field"><label for="f-country">Partner / end user install location</label><select id="f-country"><option value="">Select country / territory...</option>';
+      d.countries.forEach(function (c) { html += '<option value="' + esc(c) + '">' + esc(c) + '</option>'; });
+      html += '</select></div>';
+    }
+
+    html += '<div class="filter-field"><label for="f-ctype">Customer type</label><select id="f-ctype"><option value="">Select type...</option>';
+    d.customerTypes.forEach(function (t) { html += '<option value="' + esc(t) + '">' + esc(t) + '</option>'; });
+    html += '</select></div>';
+
+    document.getElementById('filtersGrid').innerHTML = html;
+
+    ['f-product', 'f-country', 'f-ctype', 'f-sales'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('change', doLookup);
+    });
+  }
+
+  // ── Do lookup ─────────────────────────────────────
+
+  function doLookup() {
+    var product = val('f-product');
+    var country = val('f-country');
+    var ctype   = val('f-ctype');
+    var sales   = val('f-sales') || '';
+    var needSales = currentRegion === 'apac';
+
+    if (!product || !country || !ctype || (needSales && !sales)) {
+      setResult('<div class="result-placeholder">Complete all fields above to view the contracting entity</div>');
+      return;
+    }
+
+    var result;
+    if (currentRegion === 'americas')     result = lookupAmericas(product, country, ctype);
+    else if (currentRegion === 'emea')    result = lookupEMEA(product, country, ctype);
+    else                                  result = lookupAPAC(product, country, ctype, sales);
+
+    renderResult(result || { tax: true });
+  }
+
+  // ── Render result ─────────────────────────────────
+
+  function renderResult(r) {
+    if (r.tax) {
+      var noteHtml = r.note ? '<p style="font-size:12px;font-weight:300;margin-top:4px">' + esc(r.note) + '</p>' : '';
+      setResult(
+        '<div class="tax-warning">'
+        + '<div class="warn-icon">!</div>'
+        + '<div class="warn-body">'
+        + '<div class="warn-title">Consult with the Tax Team</div>'
+        + '<div class="warn-desc">This transaction configuration requires Tax Team review before proceeding.' + noteHtml + '</div>'
+        + '<a class="warn-btn" href="' + TAX_FORM + '" target="_blank" rel="noopener noreferrer">&#9993;&nbsp; Contact Tax Team</a>'
+        + '</div>'
+        + '</div>'
+      );
+      return;
+    }
+
+    var codeHtml = r.code ? '<span class="result-entity-code">' + esc(r.code) + '</span>' : '';
+    var noteHtml = r.note ? '<p class="result-note"><strong>Note:</strong> ' + esc(r.note) + '</p>' : '';
+
+    setResult(
+      '<div class="result-card">'
+      + '<div class="result-main">'
+      + '<div class="result-entity-label">NiCE contracting entity</div>'
+      + '<div class="result-entity-name">' + esc(r.entity) + '</div>'
+      + codeHtml
+      + '</div>'
+      + '<div class="result-meta">'
+      + '<div class="result-meta-item"><div class="meta-label">Country of origin</div><div class="meta-value">' + esc(r.origin || '—') + '</div></div>'
+      + '<div class="result-meta-item"><div class="meta-label">Transaction currency</div><div class="meta-value">' + esc(r.currency || '—') + '</div></div>'
+      + '<div class="result-meta-item"><div class="meta-label">Engagement types</div><div class="meta-value">On-Prem &bull; SaaS &bull; Services</div></div>'
+      + '</div>'
+      + noteHtml
+      + '</div>'
+    );
+  }
+
+  // ── Tab switching ─────────────────────────────────
+
+  document.getElementById('regionTabs').addEventListener('click', function (e) {
+    var btn = e.target;
+    if (!btn.classList.contains('region-tab')) return;
+    var tabs = document.querySelectorAll('.region-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].classList.remove('active');
+      tabs[i].setAttribute('aria-selected', 'false');
+    }
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    currentRegion = btn.getAttribute('data-region');
+    renderFilters();
+    setResult('<div class="result-placeholder">Complete all fields above to view the contracting entity</div>');
+  });
+
+  // ── Init ──────────────────────────────────────────
+
+  renderFilters();
+
+})();
+</script>
+</body>
+</html>
